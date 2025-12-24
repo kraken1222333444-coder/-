@@ -1,0 +1,116 @@
+* { box-sizing: border-box; margin:0; padding:0; }
+
+body {
+  font-family: "Cairo", Arial, sans-serif;
+  background: linear-gradient(135deg, #4facfe, #00f2fe);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  overflow:hidden;
+}
+
+.box {
+  background:white;
+  padding:40px 30px;
+  width:380px;
+  border-radius:25px;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+  border:4px solid transparent;
+  background-clip: padding-box;
+  box-shadow:0 25px 60px rgba(0,0,0,0.3);
+  transform: scale(0.95);
+  opacity:0;
+  animation: pageEnter 0.8s forwards;
+}
+
+.box::before {
+  content:'';
+  position:absolute;
+  top:-50%; left:-50%;
+  width:200%; height:200%;
+  background: linear-gradient(60deg,#ff6ec4,#7873f5,#4facfe);
+  animation: rotateBorder 6s linear infinite;
+  border-radius:25px;
+  z-index:0;
+}
+
+.box *{position:relative; z-index:1;}
+
+@keyframes rotateBorder {0%{transform:rotate(0deg);}100%{transform:rotate(360deg);}}
+@keyframes pageEnter {0%{opacity:0; transform:scale(0.8) translateY(40px);}100%{opacity:1; transform:scale(1) translateY(0);}}
+
+.hidden{display:none;}
+
+/* العنوان */
+.title{
+  font-size:22px; font-weight:bold; margin-bottom:15px; color:#4facfe;
+  animation: titleAnim 1s ease forwards;
+}
+@keyframes titleAnim {0%{opacity:0; transform:translateY(-20px) rotate(-10deg);}50%{transform:rotate(5deg);}100%{opacity:1; transform:rotate(0deg) translateY(0);}}
+
+.arrow{
+  font-size:40px; color:#ff6ec4;
+  animation: bounceRotate 1.5s infinite;
+}
+@keyframes bounceRotate{
+  0%,100%{transform:translateY(0) rotate(0deg);}
+  25%{transform:translateY(-10px) rotate(-10deg);}
+  50%{transform:translateY(12px) rotate(10deg);}
+  75%{transform:translateY(-6px) rotate(-5deg);}
+}
+
+/* الحقول */
+input, select{
+  width:100%; padding:14px; margin:12px 0;
+  font-size:16px; border-radius:12px; border:2px solid #ddd;
+  transition:all 0.4s ease;
+  opacity:0; transform:scale(0.8) translateY(20px);
+  animation: inputPop 0.6s forwards;
+}
+input:focus, select:focus{outline:none; border-color:#ff6ec4; box-shadow:0 0 15px rgba(255,110,196,0.6);}
+@keyframes inputPop{0%{opacity:0; transform:scale(0.8) translateY(20px);}100%{opacity:1; transform:scale(1) translateY(0);}}
+
+/* الأزرار */
+button{
+  width:100%; padding:14px; margin-top:12px;
+  font-size:17px; border-radius:12px; border:none;
+  background:linear-gradient(135deg,#ff6ec4,#7873f5,#4facfe);
+  color:white; cursor:pointer; transition:all 0.3s ease;
+  opacity:0; transform:scale(0.7); animation: buttonPop 0.5s forwards;
+}
+button:hover{
+  transform:scale(1.05) translateY(-3px);
+  box-shadow:0 15px 35px rgba(0,0,0,0.4);
+}
+@keyframes buttonPop{0%{opacity:0; transform:scale(0.7);}100%{opacity:1; transform:scale(1);}}
+
+/* Loader */
+.loader{
+  width:50px; height:50px;
+  border:5px solid #ddd;
+  border-top:5px solid #ff6ec4;
+  border-radius:50%;
+  animation: spin 1s linear infinite, pulse 1.5s infinite;
+  margin:20px auto;
+}
+@keyframes spin{to{transform:rotate(360deg);}}
+@keyframes pulse{0%,100%{transform:scale(1);}50%{transform:scale(1.2);}}
+
+/* المواد */
+.grade-item{
+  background:linear-gradient(135deg,#ffefff,#eef5ff);
+  padding:14px; margin:10px 0;
+  border-radius:15px; font-weight:bold;
+  opacity:0; transform:scale(0.8) translateY(20px);
+  animation: gradePop 0.5s ease forwards;
+}
+@keyframes gradePop{0%{opacity:0; transform:scale(0.8) translateY(20px);}100%{opacity:1; transform:scale(1) translateY(0);}}
+
+/* Select أيقونة */
+select{
+  appearance:none; background:#fff url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ff6ec4' d='M7 10l5 5 5-5z'/%3E%3C/svg%3E\") no-repeat left 12px center;
+  background-size:20px; padding-left:50px;
+}

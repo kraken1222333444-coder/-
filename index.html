@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>نظام درجات الطلاب - أنيميشن كامل</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- الصفحة 1 -->
+<div class="box" id="page1">
+  <div class="title">يرجى وضع رقم جلوس الطالب</div>
+  <div class="arrow">⬇</div>
+  <input type="text" id="seatNumber" placeholder="رقم الجلوس">
+  <button onclick="goToPage2()">التالي</button>
+</div>
+
+<!-- الصفحة 2 -->
+<div class="box hidden" id="page2">
+  <select id="stage">
+    <option value="">اختر المرحلة العمرية</option>
+    <option>الصف الرابع الابتدائي</option>
+    <option>الصف الخامس الابتدائي</option>
+    <option>الصف السادس الابتدائي</option>
+    <option>الصف الأول الإعدادي</option>
+    <option>الصف الثاني الإعدادي</option>
+    <option>الصف الثالث الإعدادي</option>
+    <option>الصف الأول الثانوي</option>
+    <option>الصف الثاني الثانوي</option>
+    <option>الصف الثالث الثانوي</option>
+  </select>
+  <input type="text" id="school" placeholder="اسم المدرسة">
+  <input type="text" id="nationalId" placeholder="الرقم القومي">
+  <button onclick="goToPage3()">التالي</button>
+  <button onclick="goBackPage2()">رجوع</button>
+</div>
+
+<!-- الصفحة 4 -->
+<div class="box hidden" id="page4">
+  <h3>بيانات الطالب</h3>
+  <p><strong>الاسم الرباعي:</strong> <span id="studentName"></span></p>
+  <p><strong>الرقم القومي:</strong> <span id="studentNID"></span></p>
+  <p><strong>الدرجة النهائية:</strong> <span id="finalTotal"></span></p>
+
+  <button onclick="showGrades()">إظهار الدرجات</button>
+  <button onclick="goBackPage4()">رجوع</button>
+  <div id="grades"></div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
